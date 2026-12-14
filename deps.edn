@@ -1,0 +1,28 @@
+;; Copyright 2026 Bad Monkey, Inc.
+;; Licensed under the Apache License, Version 2.0.
+;;
+;; agentspaces-datascript (PDT 2 phase 2, srad/agentspaces-pdt2.md decision 1): a
+;; DataScript database on a persistent ref, beside agentspaces-clj so that
+;; agentspaces-clj pins neither DataScript nor persistent-sorted-set. Dependencies
+;; are Maven coordinates, as in agentspaces-clj: the agentspaces artifacts come
+;; from your ~/.m2 after `mvn install` (and `clojure -T:build install` in
+;; agentspaces-clj), or from a remote repository once deployed.
+{:paths ["src"]
+
+ :deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        ai.badmonkey.agentspaces/agentspaces-clj {:mvn/version "0.8.0"}
+        ai.badmonkey.agentspaces/agentspaces-pdt {:mvn/version "0.8.0"}
+        datascript/datascript {:mvn/version "1.8.1"}
+        persistent-sorted-set/persistent-sorted-set {:mvn/version "0.3.2"}}
+
+ :aliases
+ {:test {:extra-paths ["test"]
+         :extra-deps {ai.badmonkey.agentspaces/agentspaces-test-support {:mvn/version "0.8.0"}
+                      org.clojure/data.json {:mvn/version "2.5.1"}}
+         :main-opts ["-e" "(require 'agentspaces.datascript.run-tests) (agentspaces.datascript.run-tests/-main)"]}
+
+  ;; The release build: clojure -T:build jar | install. See build.clj.
+  :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}}
+          :ns-default build}
+  ;; Added only to publish: clojure -T:build:deploy deploy
+  :deploy {:deps {slipset/deps-deploy {:mvn/version "0.2.5"}}}}}

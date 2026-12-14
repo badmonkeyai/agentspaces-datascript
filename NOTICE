@@ -1,0 +1,10 @@
+AgentSpaces DataScript
+Copyright 2026 Bad Monkey, Inc.
+
+This product includes software developed at
+Bad Monkey, Inc. (https://badmonkey.ai).
+
+This library depends on DataScript (https://github.com/tonsky/datascript) and
+persistent-sorted-set (https://github.com/tonsky/persistent-sorted-set), both
+by Nikita Prokopov under the Eclipse Public License 1.0, which a user of this
+library obtains separately through its dependency resolution.

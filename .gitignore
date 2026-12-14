@@ -1,0 +1,35 @@
+# Clojure/JVM build output and local caches
+.cpcache/
+.cljcache/
+.bb-cache/
+target/
+.clj-kondo/.cache/
+.lsp/.cache/
+.nrepl-port
+.repl-history
+
+# Private assistant state (keep shared AGENTS.md and CLAUDE.md publishable)
+.claude/
+.codex/
+.gemini/
+.agents/.local/
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache*/
+
+# Local IDE state, editor backups and OS metadata
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local environment values; allow documentation templates
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.*.example
